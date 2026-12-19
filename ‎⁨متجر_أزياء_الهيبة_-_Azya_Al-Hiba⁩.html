@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أزياء الهيبة | Azya Al-Hiba - ديالى بعقوبة</title>
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070E1A',
+                            900: '#0B1528',
+                            800: '#12223E',
+                            700: '#1B3156',
+                        },
+                        gold: {
+                            100: '#FCF6BA',
+                            200: '#F3E5AB',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#AA8220',
+                            700: '#8A6615',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #070E1A;
+            color: #F8FAFC;
+        }
+        /* تدرج ذهبي للنصوص */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 45%, #AA8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* خلفية ذهبية لامعة للأزرار */
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B8860B 100%);
+        }
+        .bg-gold-gradient:hover {
+            background: linear-gradient(135deg, #FCF6BA 0%, #E5C158 50%, #D4AF37 100%);
+        }
+        /* تأثير الإطار الذهبي الناعم للبطاقات */
+        .luxury-card {
+            background: linear-gradient(180deg, rgba(18, 34, 62, 0.75) 0%, rgba(11, 21, 40, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .luxury-card:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -15px rgba(212, 175, 55, 0.18);
+        }
+        /* تأثير توهج خفيف للخلفية */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.14) 0%, rgba(11, 21, 40, 0) 65%);
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070E1A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8A6615;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        /* إخفاء شريط التمرير لصف الأزرار في الموبايل */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- شريط التنقل العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 w-full bg-navy-950/85 backdrop-blur-md border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gold-gradient p-[1px] shadow-lg shadow-gold-500/15">
+                        <div class="w-full h-full bg-navy-900 rounded-[11px] flex items-center justify-center">
+                            <i class="fa-solid fa-crown text-gold-400 text-lg group-hover:scale-110 transition-transform"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-xl font-extrabold text-gold-gradient leading-tight">أزياء الهيبة</span>
+                        <span class="text-[10px] sm:text-xs tracking-[0.2em] text-gold-200/80 font-semibold">AZYA AL-HIBA</span>
+                    </div>
+                </a>
+
+                <!-- الروابط السريعة (ديسكتوب) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="#home" class="text-slate-200 hover:text-gold-400 transition-colors">الرئيسية</a>
+                    <a href="#categories" class="text-slate-200 hover:text-gold-400 transition-colors">الأقسام والمواسم</a>
+                    <a href="#products" class="text-slate-200 hover:text-gold-400 transition-colors">المنتجات</a>
+                    <a href="#about" class="text-slate-200 hover:text-gold-400 transition-colors">عن المتجر</a>
+                    <a href="#contact" class="text-slate-200 hover:text-gold-400 transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات (السلة + القائمة للموبايل) -->
+                <div class="flex items-center gap-3">
+                    <button id="cart-toggle-btn" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800/90 border border-gold-500/30 hover:border-gold-400 hover:bg-navy-800 transition-all text-gold-200" aria-label="فتح سلة التسوق">
+                        <i class="fa-solid fa-bag-shopping text-gold-400 text-lg"></i>
+                        <span class="hidden sm:inline text-sm font-bold">السلة</span>
+                        <span id="cart-badge" class="absolute -top-2 -left-2 min-w-[22px] h-[22px] px-1 rounded-full bg-gold-gradient text-navy-950 text-xs font-extrabold flex items-center justify-center shadow-md">0</span>
+                    </button>
+
+                    <!-- زر القائمة للموبايل -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-navy-800/90 border border-gold-500/30 text-gold-300 hover:border-gold-400" aria-label="القائمة">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900/95 border-t border-gold-500/20 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">الرئيسية</a>
+            <a href="#categories" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">الأقسام والمواسم</a>
+            <a href="#products" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">المنتجات</a>
+            <a href="#about" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">عن المتجر</a>
+            <a href="#contact" class="block px-4 py-2.5 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-400 font-semibold">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- الواجهة الرئيسية (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-navy-900 border-b border-gold-500/15">
+        <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+        <!-- زخرفة دائرية خفيفة -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold-500/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-blue-500/5 blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div class="text-center max-w-3xl mx-auto">
+                <!-- شارة الموقع -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/80 border border-gold-500/35 text-gold-200 text-xs sm:text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-location-dot text-gold-400"></i>
+                    <span>ديالى - بعقوبة | جودة وأناقة تليق بكم</span>
+                </div>
+
+                <!-- العنوان الرئيسي -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-4">
+                    مرحباً بكم في <span class="text-gold-gradient">أزياء الهيبة</span>
+                </h1>
+                <p class="text-sm sm:text-base tracking-[0.28em] text-gold-300/90 font-bold mb-6">
+                    AZYA AL-HIBA
+                </p>
+
+                <!-- العبارة التعريفية -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10">
+                    وجهتكم الأولى في ديالى - بعقوبة للأقمشة الراقية، ملابس الأطفال، والمستلزمات المدرسية.
+                    نختار لكم أفضل الخامات وأحدث الموديلات لتناسب جميع المواسم السنوية.
+                </p>
+
+                <!-- أزرار الإجراءات -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gold-gradient text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/20 hover:shadow-gold-500/35 transition-all">
+                        <i class="fa-solid fa-store"></i>
+                        <span>تصفح المنتجات</span>
+                    </a>
+                    <a href="https://wa.me/9647702948900?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D8%B2%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D9%87%D9%8A%D8%A8%D8%A9%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-navy-800/80 border border-gold-500/40 text-gold-200 hover:bg-navy-800 hover:border-gold-400 font-bold text-base transition-all">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
+                        <span>تواصل عبر واتساب</span>
+                    </a>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-3 gap-4 mt-14 pt-8 border-t border-gold-500/15 max-w-xl mx-auto">
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-gold-gradient">3</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">مواسم رئيسية</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-gold-gradient">+100%</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">جودة مضمونة</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-extrabold text-gold-gradient">بعقوبة</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1">توصيل داخل ديالى</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المواسم والأقسام الرئيسية (Categories) -->
+    <section id="categories" class="py-20 bg-navy-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14">
+                <span class="text-gold-400 text-sm font-bold tracking-wider">مواسمنا السنوية</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">الأقسام الرئيسية للمتجر</h2>
+                <div class="w-24 h-1 bg-gold-gradient mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- بطاقة 1: الأقمشة -->
+                <div onclick="filterAndScroll('fabrics')" class="luxury-card rounded-2xl p-8 cursor-pointer text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border border-gold-500/35 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-inner">
+                        <i class="fa-solid fa-layer-group text-2xl text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-200 mb-3">موسم الأقمشة الراقية</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        تشكيلة مختارة من الأقمشة النسائية والرجالية، خامات فاخرة بألوان عصرية ومقاسات تناسب جميع التفصيلات.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-gold-400 text-sm font-bold group-hover:gap-3 transition-all">
+                        تصفح القسم <i class="fa-solid fa-arrow-left"></i>
+                    </span>
+                </div>
+
+                <!-- بطاقة 2: ملابس الأطفال -->
+                <div onclick="filterAndScroll('kids')" class="luxury-card rounded-2xl p-8 cursor-pointer text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border border-gold-500/35 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-inner">
+                        <i class="fa-solid fa-shirt text-2xl text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-200 mb-3">موسم ملابس الأطفال</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        أحدث الموديلات والملابس المريحة والراقية للأطفال بمختلف الأعمار، قطنية وناعمة وبأسعار مناسبة للجميع.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-gold-400 text-sm font-bold group-hover:gap-3 transition-all">
+                        تصفح القسم <i class="fa-solid fa-arrow-left"></i>
+                    </span>
+                </div>
+
+                <!-- بطاقة 3: المدارس -->
+                <div onclick="filterAndScroll('school')" class="luxury-card rounded-2xl p-8 cursor-pointer text-center group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-950 border border-gold-500/35 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-inner">
+                        <i class="fa-solid fa-graduation-cap text-2xl text-gold-400"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gold-200 mb-3">موسم المدارس</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                        ملابس مدرسية متينة وأنيقة وجنط مدرسية ذات جودة عالية وتحمل ممتاز لترافق أبناءكم طوال العام الدراسي.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-gold-400 text-sm font-bold group-hover:gap-3 transition-all">
+                        تصفح القسم <i class="fa-solid fa-arrow-left"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض المنتجات التفاعلي (Products Grid) -->
+    <section id="products" class="py-20 bg-navy-900/60 border-t border-gold-500/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-gold-400 text-sm font-bold tracking-wider">تشكيلتنا المختارة</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">معرض المنتجات</h2>
+                </div>
+
+                <!-- أزرار الفلترة -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+                    <button data-filter="all" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gold-gradient text-navy-950 shadow-md">
+                        الكل
+                    </button>
+                    <button data-filter="fabrics" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-800 text-slate-200 border border-gold-500/25 hover:border-gold-400">
+                        الأقمشة
+                    </button>
+                    <button data-filter="kids" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-800 text-slate-200 border border-gold-500/25 hover:border-gold-400">
+                        ملابس الأطفال
+                    </button>
+                    <button data-filter="school" class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-800 text-slate-200 border border-gold-500/25 hover:border-gold-400">
+                        المدارس
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- يتم ملء المنتجات ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن المتجر -->
+    <section id="about" class="py-16 bg-navy-950 border-t border-gold-500/15">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="luxury-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                <i class="fa-solid fa-crown text-gold-500/10 text-9xl absolute -top-6 -left-6 pointer-events-none"></i>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-gold-gradient mb-4">لماذا تختار أزياء الهيبة؟</h2>
+                <p class="text-slate-300 leading-relaxed max-w-2xl mx-auto mb-8">
+                    نحن في <strong class="text-white">أزياء الهيبة - ديالى، بعقوبة</strong> نحرص على تقديم تجربة تسوق تجمع بين الفخامة والسعر المناسب. نواكب كل موسم بأفضل ما يبحث عنه الزبون العراقي من أقمشة راقية، ملابس أطفال مريحة، وتجهيزات مدرسية عالية الجودة.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm font-semibold">
+                    <div class="bg-navy-950/70 border border-gold-500/20 rounded-xl p-4 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-gem text-gold-400 text-lg"></i>
+                        <span>خامات مختارة بعناية</span>
+                    </div>
+                    <div class="bg-navy-950/70 border border-gold-500/20 rounded-xl p-4 flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-tags text-gold-400 text-lg"></i>
+                        <span>أسعار تنافسية ومناسبة</span>
+                    </div>
+                    <div class="bg-navy-950/70 border border-gold-500/20 rounded-xl p-4 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                        <span>طلب سهل وسريع عبر واتساب</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل وقسم التواصل (Footer & Contact) -->
+    <footer id="contact" class="bg-navy-900 border-t border-gold-500/25 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-gold-500/15">
+                <!-- عن المتجر -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gold-gradient p-[1px]">
+                            <div class="w-full h-full bg-navy-950 rounded-[11px] flex items-center justify-center">
+                                <i class="fa-solid fa-crown text-gold-400"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-gold-gradient">أزياء الهيبة</h3>
+                            <p class="text-[11px] tracking-[0.2em] text-gold-200/80">AZYA AL-HIBA</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        متجركم المفضل في ديالى - بعقوبة للأقمشة الراقية، ملابس الأطفال، والملابس والجنط المدرسية.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-gold-200 font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li><a href="#home" class="hover:text-gold-400 transition-colors">الرئيسية</a></li>
+                        <li><a href="#categories" class="hover:text-gold-400 transition-colors">الأقسام والمواسم</a></li>
+                        <li><a href="#products" class="hover:text-gold-400 transition-colors">معرض المنتجات</a></li>
+                        <li><a href="#about" class="hover:text-gold-400 transition-colors">عن المتجر</a></li>
+                    </ul>
+                </div>
+
+                <!-- معلومات التواصل -->
+                <div>
+                    <h4 class="text-gold-200 font-bold text-lg mb-4">التواصل والموقع</h4>
+                    <ul class="space-y-3.5 text-sm text-slate-300">
+                        <li class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-navy-950 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <span>ديالى - بعقوبة</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-navy-950 border border-gold-500/30 flex items-center justify-center text-gold-400 shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <a href="tel:07702948900" dir="ltr" class="hover:text-gold-400 transition-colors font-semibold">0770 294 8900</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-navy-950 border border-gold-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </span>
+                            <a href="https://wa.me/9647702948900" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors font-semibold">تواصل مباشر عبر واتساب</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- حقوق النشر -->
+            <div class="pt-6 text-center text-xs sm:text-sm text-slate-400">
+                جميع الحقوق محفوظة © 2026 <span class="text-gold-300 font-bold">أزياء الهيبة - Azya Al-Hiba</span>.
+            </div>
+        </div>
+    </footer>
+
+    <!-- خلفية مظللة للسلة -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- سلة التسوق الجانبية (Interactive Cart Drawer) -->
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-navy-900 border-r border-gold-500/30 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- رأس السلة -->
+        <div class="flex items-center justify-between p-5 border-b border-gold-500/20 bg-navy-950/60">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping text-gold-400 text-xl"></i>
+                <h3 class="text-lg font-extrabold text-gold-200">سلة التسوق</h3>
+                <span id="cart-drawer-count" class="px-2 py-0.5 rounded-full bg-navy-800 text-gold-400 text-xs font-bold border border-gold-500/30">0</span>
+            </div>
+            <button id="cart-close-btn" class="w-9 h-9 rounded-lg bg-navy-800 text-slate-300 hover:text-gold-400 hover:bg-navy-700 flex items-center justify-center transition-colors" aria-label="إغلاق السلة">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- يتم حقن عناصر السلة هنا -->
+        </div>
+
+        <!-- تذييل السلة -->
+        <div class="p-5 border-t border-gold-500/20 bg-navy-950/80 space-y-4">
+            <div class="flex items-center justify-between text-base font-bold">
+                <span class="text-slate-300">المجموع الكلي:</span>
+                <span id="cart-total-price" class="text-xl font-extrabold text-gold-gradient">0 د.ع</span>
+            </div>
+            <button id="whatsapp-checkout-btn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-base flex items-center justify-center gap-2.5 shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>إتمام الطلب عبر واتساب</span>
+            </button>
+            <button id="clear-cart-btn" class="w-full py-2 text-xs text-slate-400 hover:text-rose-400 transition-colors">
+                تفريغ السلة
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار منبثق أنيق (Toast) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-xl bg-navy-800 border border-gold-500/50 text-gold-100 shadow-2xl transform translate-y-4 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+        <span id="toast-message" class="text-sm font-bold">تمت إضافة المنتج إلى السلة</span>
+    </div>
+
+    <script>
+        // بيانات المنتجات الافتراضية الواقعية لمتجر أزياء الهيبة
+        const products = [
+            // الأقمشة الراقية
+            {
+                id: 1,
+                name: 'قماش حرير إيطالي فاخر',
+                category: 'fabrics',
+                categoryLabel: 'الأقمشة',
+                price: 25000,
+                unit: 'للمتر / القطعة',
+                description: 'خامة ناعمة بلمعة راقية ومناسبة لمناسبات السهرة والتفصيل الفخم.',
+                icon: 'fa-solid fa-layer-group',
+                accent: 'from-amber-700/40 via-navy-800 to-navy-950',
+                badge: 'الأكثر مبيعاً'
+            },
+            {
+                id: 2,
+                name: 'قماش كشمير رجالي شتوي',
+                category: 'fabrics',
+                categoryLabel: 'الأقمشة',
+                price: 45000,
+                unit: 'قطعة كاملة 3.5 متر',
+                description: 'قماش ثقيل ودافئ بجودة عالية، مناسب للدشاديش والبدلات الرجالية الأنيقة.',
+                icon: 'fa-solid fa-gem',
+                accent: 'from-slate-600/40 via-navy-800 to-navy-950',
+                badge: 'جديد الموسم'
+            },
+            {
+                id: 3,
+                name: 'قماش قطن صيفي مشجر',
+                category: 'fabrics',
+                categoryLabel: 'الأقمشة',
+                price: 15000,
+                unit: 'قطعة 3 متر',
+                description: 'خامة باردة ومريحة جداً للاستخدام اليومي بألوان ثابتة ورسومات عصرية.',
+                icon: 'fa-solid fa-sun',
+                accent: 'from-yellow-700/35 via-navy-800 to-navy-950',
+                badge: null
+            },
+            // ملابس الأطفال
+            {
+                id: 4,
+                name: 'طقم أطفال قطني أنيق (ولادي)',
+                category: 'kids',
+                categoryLabel: 'ملابس الأطفال',
+                price: 22000,
+                unit: 'طقم كامل',
+                description: 'تيشيرت وبنطلون مريح من القطن الطبيعي 100%، مثالي للخروج واللعب.',
+                icon: 'fa-solid fa-shirt',
+                accent: 'from-sky-700/35 via-navy-800 to-navy-950',
+                badge: 'مميز'
+            },
+            {
+                id: 5,
+                name: 'فستان بناتي فاخر للمناسبات',
+                category: 'kids',
+                categoryLabel: 'ملابس الأطفال',
+                price: 30000,
+                unit: 'قطعة واحدة',
+                description: 'تصميم راقٍ مع تفاصيل ناعمة وبطانة قطنية مريحة لبشرة الأطفال.',
+                icon: 'fa-solid fa-wand-magic-sparkles',
+                accent: 'from-rose-700/35 via-navy-800 to-navy-950',
+                badge: 'الأكثر طلباً'
+            },
+            {
+                id: 6,
+                name: 'بيجامة أطفال نوم ناعمة',
+                category: 'kids',
+                categoryLabel: 'ملابس الأطفال',
+                price: 14000,
+                unit: 'طقم قطعتين',
+                description: 'ملمس ناعم جداً وألوان هادئة، متوفرة بمقاسات من سنتين إلى 10 سنوات.',
+                icon: 'fa-solid fa-star',
+                accent: 'from-indigo-700/35 via-navy-800 to-navy-950',
+                badge: null
+            },
+            // موسم المدارس
+            {
+                id: 7,
+                name: 'حقيبة ظهر مدرسية فخمة (جنطة)',
+                category: 'school',
+                categoryLabel: 'المدارس',
+                price: 28000,
+                unit: 'قطعة واحدة',
+                description: 'جنطة مدرسية طبية مريحة للظهر، متعددة الجيوب وخامة ضد الماء.',
+                icon: 'fa-solid fa-bag-shopping',
+                accent: 'from-emerald-700/35 via-navy-800 to-navy-950',
+                badge: 'عرض الموسم'
+            },
+            {
+                id: 8,
+                name: 'طقم زي مدرسي كامل (بناتي)',
+                category: 'school',
+                categoryLabel: 'المدارس',
+                price: 35000,
+                unit: 'طقم كامل',
+                description: 'قماش متين لا يتغير لونه مع الغسيل المتكرر، خياطة مرتبة ومقاسات متعددة.',
+                icon: 'fa-solid fa-graduation-cap',
+                accent: 'from-blue-700/35 via-navy-800 to-navy-950',
+                badge: null
+            },
+            {
+                id: 9,
+                name: 'قميص وبنطلون مدرسي (ولادي)',
+                category: 'school',
+                categoryLabel: 'المدارس',
+                price: 26000,
+                unit: 'طقم كامل',
+                description: 'مريح طوال اليوم الدراسي بخامة عملية وسهلة الكوي والتنظيف.',
+                icon: 'fa-solid fa-book-open',
+                accent: 'from-cyan-700/35 via-navy-800 to-navy-950',
+                badge: 'جودة عالية'
+            }
+        ];
+
+        // حالة السلة (يتم حفظها في localStorage)
+        let cart = JSON.parse(localStorage.getItem('azya_alhiba_cart')) || [];
+        let currentFilter = 'all';
+
+        // تنسيق السعر بالدينار العراقي
+        function formatIQD(amount) {
+            return amount.toLocaleString('en-US') + ' د.ع';
+        }
+
+        // حفظ السلة وتحديث الواجهة
+        function saveAndRenderCart() {
+            localStorage.setItem('azya_alhiba_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        // عرض المنتجات في الشبكة
+        function renderProducts(filter = 'all') {
+            currentFilter = filter;
+            const grid = document.getElementById('products-grid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="luxury-card rounded-2xl overflow-hidden flex flex-col">
+                    <!-- واجهة المنتج البصرية -->
+                    <div class="relative h-48 bg-gradient-to-br ${product.accent} flex items-center justify-center border-b border-gold-500/20">
+                        <div class="w-20 h-20 rounded-2xl bg-navy-950/70 border border-gold-500/40 flex items-center justify-center shadow-xl">
+                            <i class="${product.icon} text-3xl text-gold-400"></i>
+                        </div>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold bg-navy-950/85 text-gold-200 border border-gold-500/30">
+                            ${product.categoryLabel}
+                        </span>
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold bg-gold-gradient text-navy-950 shadow">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- تفاصيل المنتج -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-lg font-extrabold text-white mb-2">${product.name}</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5 flex-1">
+                            ${product.description}
+                        </p>
+                        <div class="flex items-end justify-between gap-3 pt-4 border-t border-gold-500/15">
+                            <div>
+                                <div class="text-xs text-slate-400 mb-0.5">${product.unit}</div>
+                                <div class="text-xl font-extrabold text-gold-gradient">${formatIQD(product.price)}</div>
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-gold-gradient text-navy-950 font-extrabold text-sm flex items-center gap-2 hover:shadow-lg hover:shadow-gold-500/20 active:scale-95 transition-all">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>أضف إلى السلة</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // تحديث أزرار الفلترة
+        function updateFilterButtons(activeFilter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === activeFilter) {
+                    btn.className = 'filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gold-gradient text-navy-950 shadow-md';
+                } else {
+                    btn.className = 'filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-navy-800 text-slate-200 border border-gold-500/25 hover:border-gold-400';
+                }
+            });
+        }
+
+        // فلترة والتمرير لقسم المنتجات (من بطاقات الأقسام)
+        function filterAndScroll(category) {
+            updateFilterButtons(category);
+            renderProducts(category);
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // إضافة منتج إلى السلة
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    categoryLabel: product.categoryLabel,
+                    qty: 1
+                });
+            }
+            saveAndRenderCart();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        // تغيير الكمية
+        function updateQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            saveAndRenderCart();
+        }
+
+        // حذف منتج من السلة
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            saveAndRenderCart();
+        }
+
+        // عرض محتويات السلة
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('cart-drawer-count');
+            const totalPriceEl = document.getElementById('cart-total-price');
+            const checkoutBtn = document.getElementById('whatsapp-checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            drawerCount.textContent = totalItems;
+            totalPriceEl.textContent = formatIQD(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 rounded-full bg-navy-800 border border-gold-500/20 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-bag-shopping text-3xl text-slate-500"></i>
+                        </div>
+                        <p class="text-slate-300 font-bold mb-1">السلة فارغة حالياً</p>
+                        <p class="text-xs text-slate-500">أضف منتجاتك المفضلة من المعرض للبدء</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-navy-950/80 border border-gold-500/20 rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="text-xs text-gold-400 font-semibold mb-0.5">${item.categoryLabel}</div>
+                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                        <div class="text-sm font-extrabold text-gold-200 mt-1">${formatIQD(item.price * item.qty)}</div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center bg-navy-900 border border-gold-500/25 rounded-lg overflow-hidden">
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 flex items-center justify-center text-gold-300 hover:bg-navy-800" aria-label="زيادة الكمية">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                            <span class="w-7 text-center text-sm font-bold text-white">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 flex items-center justify-center text-gold-300 hover:bg-navy-800" aria-label="تقليل الكمية">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center transition-colors" aria-label="حذف المنتج">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // فتح وإغلاق السلة
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            setTimeout(() => {
+                cartOverlay.classList.remove('opacity-0');
+                cartDrawer.classList.remove('-translate-x-full');
+            }, 10);
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('-translate-x-full');
+            cartOverlay.classList.add('opacity-0');
+            setTimeout(() => {
+                cartOverlay.classList.add('hidden');
+            }, 300);
+        }
+
+        // إشعار Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 300);
+            }, 2500);
+        }
+
+        // إتمام الطلب عبر واتساب
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+
+            let message = "مرحباً متجر أزياء الهيبة - Azya Al-Hiba 👑\n";
+            message += "أود طلب المنتجات التالية:\n\n";
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.name} (الكمية: ${item.qty}) - ${formatIQD(item.price * item.qty)}\n`;
+            });
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            message += `\nالمجموع الكلي: ${formatIQD(total)}\n`;
+            message += "الموقع: ديالى - بعقوبة";
+
+            const phone = "9647702948900";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // ربط الأحداث
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            renderCart();
+
+            // أزرار الفلترة
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter;
+                    updateFilterButtons(filter);
+                    renderProducts(filter);
+                });
+            });
+
+            // فتح وإغلاق السلة
+            document.getElementById('cart-toggle-btn').addEventListener('click', openCart);
+            document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            // زر واتساب
+            document.getElementById('whatsapp-checkout-btn').addEventListener('click', checkoutWhatsApp);
+
+            // زر تفريغ السلة
+            document.getElementById('clear-cart-btn').addEventListener('click', () => {
+                if (cart.length === 0) return;
+                cart = [];
+                saveAndRenderCart();
+                showToast('تم تفريغ السلة');
+            });
+
+            // قائمة الموبايل
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
